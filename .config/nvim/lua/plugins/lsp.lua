@@ -9,7 +9,7 @@ return {
       -- 1. Inicializar Mason
       require("mason").setup()
       require("mason-lspconfig").setup({
-        ensure_installed = { "taplo", "jsonls", "yamlls", "basedpyright", "ruff" },
+        ensure_installed = { "taplo", "jsonls", "yamlls" },
       })
 
       -- 2. Configuración de Diagnósticos (Para ver quién es quién)
@@ -23,12 +23,6 @@ return {
           border = "rounded",
         },
       })
-
-      -- 3. Configurar basedpyright (Análisis de tipos)
-      vim.lsp.config('basedpyright', {})
-      
-      -- 4. Configurar Ruff
-      vim.lsp.config('ruff', {})
 
       -- 5. Configuramos Taplo (Nuevo Estándar)
       vim.lsp.config('taplo', {
@@ -68,8 +62,6 @@ return {
       })
 
       -- 8. Habilitar servidores
-      vim.lsp.enable("basedpyright")
-      vim.lsp.enable("ruff")
       vim.lsp.enable("yamlls")
       vim.lsp.enable("jsonls")
 

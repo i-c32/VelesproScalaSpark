@@ -49,6 +49,7 @@ Una imagen final minimalista optimizada para despliegue:
 1. Construye e inicia el contenedor de desarrollo en segundo plano:
    ```bash
    podman-compose up --build -d dev
+   podman compose up -d dev # Si ya esta contruida
    ```
 
 2. Accede a la terminal interactiva del contenedor:

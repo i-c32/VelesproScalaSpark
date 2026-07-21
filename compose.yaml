@@ -20,7 +20,7 @@ services:
     environment:
       - MOD_PROMPT=\001\033[1;36m\002(Velespro-Scala-dev)\001\033[0m\002
       # Opcional: Aumentar la memoria para Maven/Spark en local
-      - MAVEN_OPTS="-Xmx2g"
+      - MAVEN_OPTS=-Xmx2g
 
     userns_mode: keep-id
 
@@ -29,13 +29,16 @@ services:
       - ./.config/nvim:/home/developer/.config/nvim:Z,ro
       - ./.config/bash/bashrc:/home/developer/.bashrc:Z,ro
 
-      # Persistencia de plugins, estado y comandos
-      - ./.data/fedora/nvim-data:/home/developer/.local/share/nvim:Z,U
-      - ./.data/fedora/nvim-state:/home/developer/.local/state/nvim:Z,U
+      # PERSISTENCIA UNIFICADA (Neovim, Scala CLI, Bloop, etc.)
+      - ./.data/fedora/local-share:/home/developer/.local/share:Z,U
+      - ./.data/fedora/local-state:/home/developer/.local/state:Z,U
       - ./.data/.bash_history:/home/developer/.bash_history:Z
 
       # CACHÉ DE MAVEN: Vital para no descargar dependencias constantemente
       - ./.data/.m2:/home/developer/.m2:Z,U
+
+      # CACHÉ UNIFICADA: Abarca Neovim, Coursier, Metals y herramientas LSP
+      - ./.data/fedora/cache:/home/developer/.cache:Z,U
 
       # Tu código y configuración del proyecto
       - ./src:/home/developer/workspace/src:Z

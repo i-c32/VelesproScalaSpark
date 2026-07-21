@@ -62,6 +62,12 @@ RUN wget -q "https://downloads.apache.org/spark/spark-${SPARK_VERSION}/spark-${S
     ln -s "spark-${SPARK_VERSION}-bin-hadoop${HADOOP_VERSION}" spark && \
     rm "spark-${SPARK_VERSION}-bin-hadoop${HADOOP_VERSION}.tgz"
 
+# 5. Instalar Coursier (CLI de Scala)
+RUN wget -q "https://github.com/coursier/coursier/releases/latest/download/cs-x86_64-pc-linux.gz" -O /tmp/cs.gz && \
+    gzip -d /tmp/cs.gz && \
+    mv /tmp/cs /usr/local/bin/cs && \
+    chmod +x /usr/local/bin/cs
+
 # Ajustar permisos para el usuario developer
 RUN chown -R root:root /opt/jdk-21.0.11+10 /opt/apache-maven-${MAVEN_VERSION} /opt/scala-${SCALA_VERSION} /opt/spark-${SPARK_VERSION}-bin-hadoop${HADOOP_VERSION} && \
     chmod -R 755 /opt/jdk-21.0.11+10 /opt/apache-maven-${MAVEN_VERSION} /opt/scala-${SCALA_VERSION} /opt/spark-${SPARK_VERSION}-bin-hadoop${HADOOP_VERSION}
