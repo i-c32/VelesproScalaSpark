@@ -39,4 +39,3 @@ object Par {
   //basis set path
   val rutaBasis: String = "resources/Basis_set/"
 }
-

@@ -1,13 +1,14 @@
 package VelESPro
 
 import Parameters.Par
-import VelESPro.App.spark
 import org.scalatest.matchers.should.Matchers
 import org.scalatest.wordspec.AnyWordSpec
 import org.apache.spark.sql.functions._
+import testUtils.ContextProvider
 
-class FunctionsTest extends AnyWordSpec with Matchers {
+class FunctionsTest extends AnyWordSpec with Matchers with ContextProvider {
 
+  lazy val spark = spark2
   import spark.implicits._
 
   "Functions" should {

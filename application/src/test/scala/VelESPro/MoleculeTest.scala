@@ -1,23 +1,24 @@
 package VelESPro
 
 import Parameters.Par
-import VelESPro.App.spark
 import org.apache.spark.sql.functions.col
 import org.scalatest.matchers.should.Matchers
 import org.scalatest.wordspec.AnyWordSpec
+import testUtils.ContextProvider
 import scala.collection.mutable
 
 import scala.math.BigDecimal.RoundingMode
 
 case class coord(X: Double, Y: Double, Z: Double)
 
-class MoleculeTest extends AnyWordSpec with Matchers {
+class MoleculeTest extends AnyWordSpec with Matchers with ContextProvider {
 
+  lazy val spark = spark2
   import spark.implicits._
 
   val inMol1 = "src/test/resources/Input/input1.vel"
   val nombre = "water"
-  val rMol = new Molecule(inMol1)
+  lazy val rMol = new Molecule(inMol1, spark)
 
   "Molecule with only one molecule" should {
     "obtain the configuration" which {
@@ -39,7 +40,7 @@ class MoleculeTest extends AnyWordSpec with Matchers {
   private val mass1 = List(1.00797, 1.00797, 15.9994) //Lista de las masas de los atomos
   private val cCh1 = List(1, 1, 8) // Lista de la numeros atomicos de los atomos
   //Coordenadas en bohrs en un Dataframe
-  private val someDF = Seq(
+  private lazy val someDF = Seq(
     coord(1.6380369107226893, 1.1365487595188923, -0.0000000000000000),
     coord(-1.6380369107226893, 1.1365487595188923, -0.0000000000000000),
     coord(0.0000000000000000, -0.14322574511573555, 0.0000000000000000)
@@ -71,7 +72,7 @@ class MoleculeTest extends AnyWordSpec with Matchers {
 
   val inMol2 = "src/test/resources/Input/input2.vel"
   val nombre2 = "test_at"
-  val rMol1 = new Molecule(inMol2)
+  lazy val rMol1 = new Molecule(inMol2, spark)
 
   //Lista de valores del centro de masas
   private val cMass2 = List(BigDecimal("0.24216318999483818").setScale(13, RoundingMode.HALF_EVEN),

@@ -1,12 +1,13 @@
 package VelESPro
 
 import Parameters.Par
-import VelESPro.App.spark
 import org.apache.spark.sql.DataFrame
 import org.apache.spark.sql.functions._
-import spark.implicits._
 
 class Simetria(mol: DataFrame, molec: DataFrame) {
+
+  private val spark = mol.sparkSession
+  import spark.implicits._
 
   val oS = new OperSimetria
 

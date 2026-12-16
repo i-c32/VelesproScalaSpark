@@ -1,7 +1,7 @@
 package VelESPro
 
 import Parameters.Par
-import VelESPro.App.spark
+import org.apache.spark.sql.SparkSession
 import org.apache.spark.sql.functions.{lit, udf}
 import org.apache.spark.sql.DataFrame
 import org.apache.spark.sql.expressions.UserDefinedFunction
@@ -10,7 +10,9 @@ import scala.math._
 
 case class Molec (name: String, method: String, basiSet: String, charge: Int, multiplicity: Int)
 
-class FuncMolecule {
+class FuncMolecule(spark: SparkSession) {
+
+  import spark.implicits._
 
   // Se crea la función para obtener la masa
   val mapMasa: UserDefinedFunction = udf((at: String) => {

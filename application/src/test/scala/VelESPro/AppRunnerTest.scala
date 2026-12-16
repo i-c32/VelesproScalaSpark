@@ -1,6 +1,6 @@
 package VelESPro
 
-import org.apache.spark.sql.{Column, DataFrame, DataFrameWriter, Row}
+import org.apache.spark.sql.{Column, DataFrame, DataFrameWriter, Row, SparkSession}
 import org.scalatest.matchers.should.Matchers
 import org.scalatest.wordspec.AnyWordSpec
 import org.mockito.scalatest.MockitoSugar
@@ -9,6 +9,8 @@ class AppRunnerTest extends AnyWordSpec with Matchers with MockitoSugar {
 
   "App.run" should {
     "generate output parquet files" in {
+      implicit val spark: SparkSession = mock[SparkSession]
+
       // Mocks
       val dfMock = mock[DataFrame]
       val writerMock = mock[DataFrameWriter[Row]]
@@ -22,7 +24,7 @@ class AppRunnerTest extends AnyWordSpec with Matchers with MockitoSugar {
       val df2Mock = mock[DataFrame]
       val writer2Mock = mock[DataFrameWriter[Row]]
       when(df2Mock.write).thenReturn(writer2Mock)
-      when(writer2Mock.mode("append")).thenReturn(writer2Mock)
+      when(writer2Mock.mode("overwrite")).thenReturn(writer2Mock)
 
       // Molecule stub
       val moleculeMock = mock[Molecule]
@@ -36,12 +38,12 @@ class AppRunnerTest extends AnyWordSpec with Matchers with MockitoSugar {
       App.run(
         inOpF = "mockInput.json",
         outputF = "mockOutput",
-        createMolecule = _ => moleculeMock,
+        createMolecule = (_, _) => moleculeMock,
         createSimetria = (_, _) => simetriaMock
       )
 
-      verify(writerMock).parquet("mockOutput")
-      verify(writer2Mock).parquet("mockOutput")
+      verify(writerMock).parquet("mockOutput/molecules")
+      verify(writer2Mock).parquet("mockOutput/atoms")
     }
   }
 }

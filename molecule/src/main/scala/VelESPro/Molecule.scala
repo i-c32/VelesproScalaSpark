@@ -2,17 +2,22 @@ package VelESPro
 
 import Parameters.Par
 import ConfigCheck._
-import VelESPro.App.{logger, spark}
+import org.apache.logging.log4j.{LogManager, Logger}
+import org.apache.spark.sql.SparkSession
 import org.apache.spark.sql.functions._
 import com.typesafe.config.{Config, ConfigFactory}
 import org.apache.spark.sql.DataFrame
-import spark.implicits._
 
-class Molecule(inOpFin : String) {
+import java.io.FileNotFoundException
+
+class Molecule(inOpFin: String, spark: SparkSession) {
+
+  import spark.implicits._
 
   // Se inicia la clase de las funciones de molecula
-  private val fMol = new FuncMolecule
-  private val error = new Error
+  private val logger: Logger = LogManager.getLogger(getClass)
+  private val fMol = new FuncMolecule(spark)
+  private val error = new Error(spark)
 
   logger.info("Se lee el fichero de configuracion")
   // Se lee el fichero de entrada para las opciones de la molecula
@@ -41,7 +46,7 @@ class Molecule(inOpFin : String) {
   logger.info("Se carga el basis set")
   private val basis = error.readcConfFile(configMol.getString("water.basis set"))
   private val basisSet = basis match {
-    case Left(_) => spark.emptyDataFrame //En caso de error se saca un dataframe vacio
+    case Left(message) => throw new FileNotFoundException(message)
     case Right(r) => r.toDF()
   }
 

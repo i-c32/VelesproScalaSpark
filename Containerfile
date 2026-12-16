@@ -11,8 +11,10 @@ ARG GID=1000
 # Versiones objetivo (extraídas de tu pom.xml)
 ENV MAVEN_VERSION=3.9.16
 ENV SCALA_VERSION=2.13.18
-ENV SPARK_VERSION=4.1.3
+ENV SPARK_VERSION=4.3.0
 ENV HADOOP_VERSION=3
+ENV JAVA_VERSION=25.0.5_8
+ENV ARCH="x64"
 
 # Instalamos utilidades básicas y Java 17
 RUN dnf upgrade -y && \
@@ -39,10 +41,12 @@ FROM base AS dev-tools
 WORKDIR /opt
 
 # 1. Instalar Java
-RUN wget -q "https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.11%2B10/OpenJDK21U-jdk_x64_linux_hotspot_21.0.11_10.tar.gz" && \
-    tar -xzf "OpenJDK21U-jdk_x64_linux_hotspot_21.0.11_10.tar.gz" && \
-    ln -s "jdk-21.0.11+10" java && \
-    rm "OpenJDK21U-jdk_x64_linux_hotspot_21.0.11_10.tar.gz"
+RUN JAVA_VERSION_MAJOR="${JAVA_VERSION%%.*}" && \
+    JAVA_TAG="${JAVA_VERSION/_/+}" && \
+    wget -q "https://github.com/adoptium/temurin${JAVA_VERSION_MAJOR}-binaries/releases/download/jdk-${JAVA_TAG}/OpenJDK${JAVA_VERSION_MAJOR}U-jdk_x64_linux_hotspot_${JAVA_VERSION}.tar.gz" && \
+    tar -xzf "OpenJDK${JAVA_VERSION_MAJOR}U-jdk_x64_linux_hotspot_${JAVA_VERSION}.tar.gz" && \
+    ln -s "jdk-${JAVA_TAG}" java && \
+    rm "OpenJDK${JAVA_VERSION_MAJOR}U-jdk_x64_linux_hotspot_${JAVA_VERSION}.tar.gz"
 
 # 2. Instalar Maven
 RUN wget -q "https://downloads.apache.org/maven/maven-3/${MAVEN_VERSION}/binaries/apache-maven-${MAVEN_VERSION}-bin.tar.gz" && \
@@ -69,8 +73,9 @@ RUN wget -q "https://github.com/coursier/coursier/releases/latest/download/cs-x8
     chmod +x /usr/local/bin/cs
 
 # Ajustar permisos para el usuario developer
-RUN chown -R root:root /opt/jdk-21.0.11+10 /opt/apache-maven-${MAVEN_VERSION} /opt/scala-${SCALA_VERSION} /opt/spark-${SPARK_VERSION}-bin-hadoop${HADOOP_VERSION} && \
-    chmod -R 755 /opt/jdk-21.0.11+10 /opt/apache-maven-${MAVEN_VERSION} /opt/scala-${SCALA_VERSION} /opt/spark-${SPARK_VERSION}-bin-hadoop${HADOOP_VERSION}
+RUN JAVA_TAG="${JAVA_VERSION/_/+}" && \
+    chown -R root:root /opt/jdk-${JAVA_TAG} /opt/apache-maven-${MAVEN_VERSION} /opt/scala-${SCALA_VERSION} /opt/spark-${SPARK_VERSION}-bin-hadoop${HADOOP_VERSION} && \
+    chmod -R 755 /opt/jdk-${JAVA_TAG} /opt/apache-maven-${MAVEN_VERSION} /opt/scala-${SCALA_VERSION} /opt/spark-${SPARK_VERSION}-bin-hadoop${HADOOP_VERSION}
 
 # Variables de entorno para las herramientas
 # Variables de entorno para TODAS las herramientas
@@ -130,19 +135,19 @@ RUN mvn -B clean package -DskipTests
 # STAGE 5 — production
 # Imagen final ligera: solo JRE + Spark (si es necesario para correr la app) + JAR
 # ══════════════════════════════════════════════════════════════════════════════
-FROM docker.io/library/eclipse-temurin:21-jre-jammy AS production
+FROM eclipse-temurin:25 AS production
 
 ARG USERNAME=developer
 ARG UID=1000
 ARG GID=1000
 
-ENV SPARK_VERSION=4.1.3
+ENV SPARK_VERSION=4.3.0
 ENV HADOOP_VERSION=3
 ENV SPARK_HOME=/opt/spark
 ENV PATH="$SPARK_HOME/bin:$PATH"
 
 RUN groupadd --gid "$GID" "$USERNAME" && \
-    useradd  --uid "$UID" --gid "$GID" -m -s /bin/bash "$USERNAME" && \
+    useradd --uid "$UID" --gid "$GID" -m -s /bin/bash "$USERNAME" && \
     apt-get update && \
     apt-get install -y --no-install-recommends wget tar procps && \
     apt-get clean && \

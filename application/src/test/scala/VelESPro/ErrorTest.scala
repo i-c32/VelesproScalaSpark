@@ -3,18 +3,19 @@ package VelESPro
 import Parameters.Par
 import org.scalatest.matchers.should.Matchers
 import org.scalatest.wordspec.AnyWordSpec
+import testUtils.ContextProvider
 
 import java.io.{File, FileNotFoundException, IOException, PrintWriter}
+import java.nio.file.Files
 
-class ErrorTest extends AnyWordSpec with Matchers {
+class ErrorTest extends AnyWordSpec with Matchers with ContextProvider {
 
-  val error = new Error
+  lazy val error = new Error(spark2)
   def createTempJsonFile(name: String, content: String): String = {
-    val path = Par.rutaBasis + name
-    val pw = new PrintWriter(path)
-    pw.write(content)
-    pw.close()
-    path
+    val path = File.createTempFile(name, ".json")
+    Files.writeString(path.toPath, content)
+    path.deleteOnExit()
+    path.getAbsolutePath
   }
 
   "Errors" should {

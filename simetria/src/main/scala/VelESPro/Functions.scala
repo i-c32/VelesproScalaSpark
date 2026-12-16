@@ -1,10 +1,8 @@
 package VelESPro
 
 import Parameters.Par
-import VelESPro.App.spark
 import org.apache.spark.sql.DataFrame
 import org.apache.spark.sql.functions._
-import spark.implicits._
 import scala.math.{signum, abs => mabs, sqrt => msqrt}
 
 import scala.annotation.tailrec
@@ -17,6 +15,8 @@ class MOp {
   def compMatProd(df1: DataFrame,
                   df2: DataFrame,
                  ): DataFrame = {
+    val spark = df1.sparkSession
+    import spark.implicits._
 
     val result = df1.join(df2,$"C1" === $"R2").
       withColumn("Product", $"V1"*$"V2").
@@ -31,6 +31,9 @@ class MOp {
 
   @tailrec
   final def diag(matt: DataFrame, nMatTot: Int, colID: String, iteration: Int = 0, maxIter: Int = 10): DataFrame = {
+    val spark = matt.sparkSession
+    import spark.implicits._
+
     if (iteration >= maxIter) {
       logger.warn(s"Reached maximum iterations ($maxIter). Returning last matrix.")
       return matt

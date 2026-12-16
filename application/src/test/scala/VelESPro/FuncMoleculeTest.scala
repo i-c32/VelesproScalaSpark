@@ -1,6 +1,5 @@
 package VelESPro
 
-import VelESPro.App.spark
 import org.scalatest.matchers.should.Matchers
 import org.scalatest.wordspec.AnyWordSpec
 

@@ -1,16 +1,15 @@
 package VelESPro
 
 import Parameters.Par
-import VelESPro.App.spark
 import org.apache.spark.sql.DataFrame
 import org.apache.spark.sql.functions._
-import spark.implicits._
 
 class OperSimetria {
 
   val mtOp = new MOp
 
   def centroInversion(mol: DataFrame, molec: DataFrame, names: Array[String]): DataFrame = {
+    val spark = mol.sparkSession
 
     val molOpSim = mol.withColumn("X",-col("X")).withColumn("Y",-col("Y")).withColumn("Z",-col("Z"))
       .drop("Mass","GTO","Dist_at","AtomID")
@@ -86,6 +85,9 @@ class OperSimetria {
   }
 
   def tensorIner(mol: DataFrame, molec: DataFrame, names: Array[String], colID: String): DataFrame = {
+    val spark = mol.sparkSession
+    import spark.implicits._
+
     // Matriz de inercia
     val mIner = matIner(mol, colID)
 
