@@ -17,14 +17,13 @@
   </modules>
 
   <properties>
-    <maven.compiler.release>21</maven.compiler.release>
+    <maven.compiler.release>25</maven.compiler.release>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     <scala.version>2.13.18</scala.version>
     <scala.compat.version>2.13</scala.compat.version>
     <scalatest.version>3.2.19</scalatest.version>
     <spark.version>4.3.0</spark.version>
     <typesafe.version>1.4.3</typesafe.version>
-    <log4j.version>2.23.1</log4j.version>
     <mockito.version>2.0.0</mockito.version>
   </properties>
 
@@ -54,21 +53,6 @@
         <groupId>com.typesafe</groupId>
         <artifactId>config</artifactId>
         <version>${typesafe.version}</version>
-      </dependency>
-      <dependency>
-        <groupId>org.apache.logging.log4j</groupId>
-        <artifactId>log4j-api</artifactId>
-        <version>${log4j.version}</version>
-      </dependency>
-      <dependency>
-        <groupId>org.apache.logging.log4j</groupId>
-        <artifactId>log4j-core</artifactId>
-        <version>${log4j.version}</version>
-      </dependency>
-      <dependency>
-        <groupId>org.apache.logging.log4j</groupId>
-        <artifactId>log4j-slf4j2-impl</artifactId>
-        <version>${log4j.version}</version>
       </dependency>
       <dependency>
         <groupId>org.scalatest</groupId>

@@ -6,11 +6,11 @@ import org.apache.spark.sql.functions._
 import scala.math.{signum, abs => mabs, sqrt => msqrt}
 
 import scala.annotation.tailrec
-import org.apache.logging.log4j.{LogManager,Logger}
+import org.slf4j.LoggerFactory
 
 class MOp {
 
-  val logger: Logger = LogManager.getLogger(this.getClass)
+  private val logger = LoggerFactory.getLogger(getClass)
 
   def compMatProd(df1: DataFrame,
                   df2: DataFrame,
@@ -35,7 +35,7 @@ class MOp {
     import spark.implicits._
 
     if (iteration >= maxIter) {
-      logger.warn(s"Reached maximum iterations ($maxIter). Returning last matrix.")
+      logger.warn(s"Reached maximum iterations {}. Returning last matrix.", maxIter)
       return matt
     }
 

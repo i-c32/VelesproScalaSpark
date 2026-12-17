@@ -2,11 +2,11 @@ package VelESPro
 
 import Parameters.Par
 import ConfigCheck._
-import org.apache.logging.log4j.{LogManager, Logger}
 import org.apache.spark.sql.SparkSession
 import org.apache.spark.sql.functions._
 import com.typesafe.config.{Config, ConfigFactory}
 import org.apache.spark.sql.DataFrame
+import org.slf4j.LoggerFactory
 
 import java.io.FileNotFoundException
 
@@ -15,7 +15,7 @@ class Molecule(inOpFin: String, spark: SparkSession) {
   import spark.implicits._
 
   // Se inicia la clase de las funciones de molecula
-  private val logger: Logger = LogManager.getLogger(getClass)
+  private val logger = LoggerFactory.getLogger(getClass)
   private val fMol = new FuncMolecule(spark)
   private val error = new Error(spark)
 

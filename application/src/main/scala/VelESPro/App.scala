@@ -1,17 +1,16 @@
 package VelESPro
 
 import Parameters.Par
-import org.apache.logging.log4j.{LogManager, Logger}
 import org.apache.spark.sql.{DataFrame, SparkSession}
 import org.apache.spark.sql.functions.current_timestamp
+import org.slf4j.LoggerFactory
 
 /**
  * @author ${Ivan}
  */
 object App {
 
-  val logger: Logger = LogManager.getLogger(this.getClass)
-
+  private val logger = LoggerFactory.getLogger(getClass)
   /**
    * Inicializa la sesión de Spark.
    */
@@ -36,7 +35,7 @@ object App {
          )(implicit spark: SparkSession): Unit = {
 
     // Se lee la molecula y se guardan los datos en dos dataframes
-    logger.info(s"Iniciando procesamiento para la ruta de entrada: $inOpF")
+    logger.info(s"Iniciando procesamiento para la ruta de entrada: {}",inOpF)
     val rMol = createMolecule(inOpF, spark)
 
     // Se obtiene la simetria de la molecula

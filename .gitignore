@@ -22,3 +22,7 @@ venv.bak/
 # data
 .data/
 .data/.bash_history
+
+# Build / SBT / Maven
+target/
+**/target/

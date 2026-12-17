@@ -1,7 +1,7 @@
 # VelESPro - Hartree-Fock Scala App
 
 ![Scala](https://img.shields.io/badge/Scala-2.13.18-red)
-![Java](https://img.shields.io/badge/Java-21-blue)
+![Java](https://img.shields.io/badge/Java-25-blue)
 ![Apache Spark](https://img.shields.io/badge/Spark-4.3.0-orange)
 ![Maven](https://img.shields.io/badge/Maven-3.9.16-C71A22)
 ![Podman](https://img.shields.io/badge/Podman-Ready-892CA0)
